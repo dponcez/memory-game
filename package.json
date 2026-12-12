@@ -3,6 +3,6 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "assert-icons": "node scripts/assert-icons.mjs"
+    "assert-icons": "node src/scripts/assert-icons.mjs"
   }
 }

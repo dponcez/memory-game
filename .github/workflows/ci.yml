@@ -12,4 +12,4 @@ jobs:
         with:
           node-version: '18'
       - name: Run icons assertion
-        run: node scripts/assert-icons.mjs
+        run: node src/scripts/assert-icons.mjs

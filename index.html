@@ -1,70 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <!-- Basic Page Needs -->
-    <meta charset="UTF-8" />
-    <meta name="description" content="" />
-    <meta name="author" content="" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <!-- Mobile Specific Metas -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Memory Game</title>
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
-    <!-- Fonts -->
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-    />
-    <!-- CSS -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-    />
-    <link rel="stylesheet" href="css/main.css" />
-  </head>
-  <body>
-    <div class="container">
-      <header class="header">
-        <h1 class="heading">memory<span>game</span></h1>
-      </header>
-      <div class="hud--controller">
-        <p class="info">score: <strong class="score" data-score>0</strong></p>
-        <p class="info">
-          movements: <strong class="moves" data-moves>0</strong>
-        </p>
-        <p class="info">
-          timer: <strong class="timer" data-timer>00:00</strong>
-        </p>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Game: Web Edition</title>
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <!-- Fonts -->
+  <link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Abel&family=Ubuntu&display=swap'>
+  <!-- CSS -->
+  <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css'>
+  <link rel="stylesheet" href="src/assets/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@hiseb/confetti@2.2.0/dist/confetti.min.js"></script>
+</head>
+
+<body>
+  <div class="container">
+    <div class="player--container">
+      <div class="player--avatar">
+        <img src="./assets/images/avatar.png" alt="" class="avatar">
+        <div class="player--info">
+          <strong class="player--name" data-player-name>john doe</strong>
+          <p class="player--level info" data-player-level>level 0 - novice</p>
+        </div>
       </div>
-      <main class="grid" data-main></main>
-
-      <!-- Quit Game Button (Absolute or inside HUD) -->
-      <button class="btn quit--game__btn" data-quit-btn title="Quit Game">
-        <i class="fa-solid fa-power-off"></i>
-      </button>
-
-      <!-- Quit Confirmation Modal -->
-      <div class="quit--modal hidden" data-quit-modal>
-        <div class="modal--content">
-          <h2>¿exit the game?</h2>
-          <p>you will lose your current progress.</p>
-          <div class="modal--actions">
-            <button class="btn confirm--btn" data-confirm-quit>
-              yes, exit
-            </button>
-            <button class="btn cancel--btn" data-cancel-quit>cancel</button>
+      <p class="info">find you focus. Match every pair</p>
+      <!-- Turn indicator and countdown for the human-versus-CPU exchange. -->
+      <p class="info" data-turn-player>Your turn</p>
+      <p class="info">turn time: <strong data-turn-timer>10</strong>s</p>
+      <button class="btn pause" data-pause>pause</button>
+    </div>
+    <header class="header">
+      <h1 class="heading">memory<span>game</span></h1>
+      <div class="toggle--container">
+        <button class="toggle" data-toggle>
+          <span class="bar start"></span>
+          <span class="bar half"></span>
+          <span class="bar end"></span>
+        </button>
+      </div>
+    </header>
+    <main class="game--container">
+      <div class="hud--actions">
+        <div class="hud">
+          <div class="game--stats score--container">
+            <p class="info" id="score-txt">score</p>
+            <strong class="score" data-score>0</strong>
+          </div>
+          <div class="game--stats moves--container">
+            <p class="info" id="moves-txt">movements</p>
+            <strong class="moves" data-moves>0</strong>
+          </div>
+          <div class="game--stats timer--container">
+            <p class="info" id="timer-txt">timer</p>
+            <strong class="timer" data-timer>00:00</strong>
+          </div>
+        </div>
+        <div class="pair--progress">
+          <div class="pairs--container">
+            <p class="pairs--found">pair found</p>
+            <p class="pairs" data-pairs>0 / 6 . 0%</p>
+          </div>
+          <div class="progress--track" data-progress-track></div>
+        </div>
+      </div>
+      <div class="game--board">
+        <div class="grid" data-grid></div>
+      </div>
+      <div class="how--play">
+        <p class="info" data-info>tap two cards to find a matching pairs.</p>
+      </div>
+      <div class="game--actions">
+        <button class="btn settings--btn"><i class="fa-solid fa-gear"></i><span>settings</span></button>
+        <button class="btn restart--game__btn" data-restart-game><i class="fa-solid fa-rotate-left"></i>restart
+          game</button>
+        <button class="btn stats--btn"><i class="fa-solid fa-chart-simple"></i><span>stats</span></button>
+      </div>
+    </main>
+    <dialog class="victory--modal" data-victory-modal>
+      <h2 class="title">Congratulations!</h2>
+      <p class="info">You completed all levels.</p>
+      <div class="result--grid">
+        <div class="current--stats stats">
+          <h3 class="title">current match</h3>
+          <div class="stats--container">
+            <p class="info">
+              score: <strong data-current-stats="score">0</strong></p>
+          </div>
+          <div class="stats--container">
+            <p class="info">
+              movements: <strong data-current-stats="moves">0</strong></p>
+          </div>
+          <div class="stats--container">
+            <p class="info">
+              time: <strong data-current-stats="timer">00:00</strong></p>
+          </div>
+        </div>
+        <div class="best--stats stats">
+          <h3 class="title">personal best</h3>
+          <div class="stats--container">
+            <p class="info">
+              score: <strong data-best-stats="score">0</strong></p>
+          </div>
+          <div class="stats--container">
+            <p class="info">
+              movements: <strong data-best-stats="moves">0</strong></p>
+          </div>
+          <div class="stats--container">
+            <p class="info">
+              time: <strong data-best-stats="timer">00:00</strong></p>
           </div>
         </div>
       </div>
-      <div class="splash--screen" data-screen>
-        <h2 class="title" data-title>
+      <button class="btn reset--game__btn" type="button" data-reset-game>reset game</button>
+    </dialog>
+    <div class="splash--screen" data-screen>
+      <div class="heading--container">
+        <h2 class="title">
           <span>memory game</span>
         </h2>
         <h3 class="sub--title">can you find matching pairs?</h3>
-        <button class="btn start--game__btn" data-start-btn>start game</button>
       </div>
+      <button class="btn start--game__btn" data-start-game>start game</button>
     </div>
-    <script src="js/script.js" type="module"></script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  </body>
+  </div>
+  <script src="src/js/script.js" type="module"></script>
+</body>
+
 </html>
