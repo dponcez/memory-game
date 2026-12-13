@@ -1,5 +1,5 @@
 import { updateScreen, updateScore, updateMovements } from "./updateStates.js";
-import { createTable } from "./createTable.js";
+import { createTable } from "./createGameBoard.js";
 import { states } from "../variables/globals.js";
 import { stopGame } from "./stopGame.js";
 
