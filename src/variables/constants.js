@@ -1,0 +1,23 @@
+export const states = {
+  shuffled_cards: [],
+  foundCards: 0,
+  elapsedTime: 0,
+  score: 0,
+  movements: 0,
+  inactiveTable: false,
+  cards: [],
+  isDisabled: false,
+  timeout: 1000,
+  interval: null,
+  cpuTimeout: null,
+  pairTimeout: null,
+  masterIcons: [],
+  roundIndex: 0,
+  roundMistakes: 0,
+  hardRounds: 0,
+  easyRound: 0,
+  difficultyOffset: 0,
+  MAX_ROUNDS: 16,
+  isPlaying: false,
+  isOpen: false
+}

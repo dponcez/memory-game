@@ -66,9 +66,13 @@ build/
 # Environment variables
 .env
 
+# Ignored files
+.gitignore
+
 # IDE specific files
 .vscode/
 .idea/
+.github/
 
 # OS generated files
 .DS_Store
