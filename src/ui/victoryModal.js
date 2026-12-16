@@ -2,6 +2,7 @@ import { getHTMLRefs } from "variables/globals.js";
 import { getBestResult } from 'hooks/storage.js';
 import { initializeState } from "./gameHUDController.js";
 import { showSavedResults } from './showSavedResults.js';
+import { saveResult, getBestResult } from "hooks/storage.js";
 
 export function showVictoryModal(){
   const { victoryModal } = getHTMLRefs();

@@ -6,12 +6,18 @@ import {
   decrementScore,
 } from "ui/gameHUDController.js";
 import { stopGame } from "ui/stopGame.js";
-import { incrementTimer, initializeState } from "ui/gameHUDController.js";
+import { 
+  incrementTimer, 
+  incrementScore, 
+  decrementScore, 
+  initializeState 
+} from "ui/gameHUDController.js";
 import { buildCurrentLevel } from 'modules/buildCurrentLevel.js';
 import { getStageConfig } from "helpers/applyGameConfiguration.js";
 import { clearCPUAction, clearPendingCards } from "../game-session/updateGameStates.js";
 import { sessionManager } from '../game-session/sessionManager.js';
 import { startSessionRound } from "../game-session/updateGameStates.js";
+import { stopGame } from 'ui/stopGame.js';
 
 const { 
   restartGameBtn, 

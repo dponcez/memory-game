@@ -1,5 +1,6 @@
 import { states } from 'variables/constants.js';
 import { getHTMLRefs } from '../variables/globals.js';
+import { buildCurrentLevel } from 'modules/buildCurrentLevel.js';
 
 const { score_text, moves_text, timer_text } = getHTMLRefs();
 
@@ -27,7 +28,7 @@ export function decrementScore() {
   updateScore(states.score);
 }
 
-function incrementMovements() {
+export function incrementMovements() {
   states.movements++;
   updateMovements(states.movements);
 }
@@ -49,4 +50,14 @@ export function updateElapsedTime(timer) {
   if (timer_text) {
     timer_text.textContent = formatTime(timer);
   }
+}
+
+export function initNextLevel(){
+  states.foundCard = 0;
+  states.cards = [];
+  states.shuffled_cards = [];
+  states.inactiveTable = false;
+  states.isDisabled = false;
+
+  buildCurrentLevel();
 }

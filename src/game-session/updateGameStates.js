@@ -1,6 +1,7 @@
 import { getHTMLRefs } from "variables/globals.js";
 import { states } from 'variables/constants.js';
-import { sessionManager } from "./sessionManager";
+import { sessionManager } from "./sessionManager.js";
+import { scheduleCpuTurn } from "./scheduleCpuTurn.js";
 
 export function updateTurnDisplay(actualTurn){
   const { actualPlayer } = getHTMLRefs();

@@ -1,0 +1,44 @@
+import { states } from 'variables/constants.js';
+import { getHTMLRefs } from 'variables/globals.js';
+import { getStageConfig } from 'helpers/applyGameConfiguration.js';
+import { updatePiarProgress } from 'modules/updateProgress.js';
+import { updateDifficultyAdaption } from 'helpers/applyGameConfiguration.js';
+import { lanchConfetti } from 'utils/confetti.js';
+import { showVictoryModal } from 'utils/victoryModal.js';
+import { startSessionRound } from '../game-session/updateGameStates.js';
+import { sessionManager } from '../game-session/sessionManager.js';
+import { initNextLevel } from './gameHUDController.js';
+
+export function stopGame(){
+  const currentStage = getStageConfig(states.roundIndex);
+  states.foundCard++;
+
+  updatePiarProgress(currentStage.pairCount);
+
+  if(states.foundCard !== currentStage.pairCount) return;
+  sessionManager.pauseTurn();
+  updateDifficultyAdaption(currentStage.pairCount);
+  lanchConfetti();
+
+  if(states.roundIndex + 1 >= states.MAX_ROUNDS){
+    showVictoryModal();
+    return
+  }
+
+  const nextRoundIndex = states.roundIndex + 1;
+  const nextStage = getStageConfig(nextRoundIndex);
+
+  const { grid } = getHTMLRefs();
+  grid.innerHTML = `
+    <div class="game--banner">
+      <h2 class="title">¡Round ${states.roundIndex + 1} complete!</h2>
+      <p class="info">Next level: ${nextStage.name} - ${nextStage.pairCount} pairs</p>
+    </div>
+  `;
+
+  setTimeout(() => {
+    states.roundIndex = nextRoundIndex;
+    initNextLevel();
+    startSessionRound(nextStage.pairCount);
+  }, 3000);
+}
