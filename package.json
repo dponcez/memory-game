@@ -1,8 +1,5 @@
 {
   "name": "memory-game",
-  "version": "0.1.0",
-  "type": "module",
-  "scripts": {
-    "assert-icons": "node src/scripts/assert-icons.mjs"
-  }
+  "version": "1.0.0",
+  "type": "module"
 }

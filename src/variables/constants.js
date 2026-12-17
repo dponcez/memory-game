@@ -19,5 +19,6 @@ export const states = {
   difficultyOffset: 0,
   MAX_ROUNDS: 16,
   isPlaying: false,
-  isOpen: false
+  isOpen: false,
+  url: 'src/json/index.json'
 }

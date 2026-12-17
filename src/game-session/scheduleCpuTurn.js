@@ -1,7 +1,7 @@
 import { states } from 'variables/constants.js';
 import { getHTMLRefs } from 'variables/globals.js';
 import { sessionManager } from "./sessionManager.js";
-import { handleFlipCards } from "../handlers/events";
+import { handleFlipCards } from "handlers/events.js";
 
 export function scheduleCpuTurn(){
   const { grid } = getHTMLRefs();
@@ -19,7 +19,7 @@ export function scheduleCpuTurn(){
   availableCards.splice(firstIndex, 1);
   const secondCard = availableCards[Math.floor(Math.random() * availableCards.length)];
 
-  states.cpuTimeout = setTimeou(() => {
+  states.cpuTimeout = setTimeout(() => {
     if(!sessionManager.isCpuTurn()) return;
 
     handleFlipCards({ preventDefault(){}, currentTarget: firstCard, playerId: 'cpu'});

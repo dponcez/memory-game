@@ -4,35 +4,20 @@ import {
   incrementMovements,
   incrementScore,
   decrementScore,
-} from "ui/gameHUDController.js";
-import { stopGame } from "ui/stopGame.js";
-import { 
   incrementTimer, 
-  incrementScore, 
-  decrementScore, 
   initializeState 
 } from "ui/gameHUDController.js";
+import { stopGame } from "ui/stopGame.js";
 import { buildCurrentLevel } from 'modules/buildCurrentLevel.js';
 import { getStageConfig } from "helpers/applyGameConfiguration.js";
 import { clearCPUAction, clearPendingCards } from "../game-session/updateGameStates.js";
 import { sessionManager } from '../game-session/sessionManager.js';
 import { startSessionRound } from "../game-session/updateGameStates.js";
-import { stopGame } from 'ui/stopGame.js';
-
-const { 
-  restartGameBtn, 
-  toggleBtn, 
-  pauseBtn,
-  grid,
-  score_text,
-  moves_text,
-  timer_text,
-  howToPlay,
-  screen
-} = getHTMLRefs();
 
 export function handleFlipCards(event) {
   event.preventDefault();
+
+  const { restartGameBtn } = getHTMLRefs();
   restartGameBtn.style.display = "block";
 
   const target = event.currentTarget;
@@ -41,18 +26,17 @@ export function handleFlipCards(event) {
   if (!target || !sessionManager.isActive()) return "Any card were found";
 
   try {
-    if (
+    if(
       states.isDisabled ||
       playerId !== sessionManager.getStates().actualTurn ||
       target.classList.contains("active") ||
       target.classList.contains("matched")
-    )
-      return;
+    ) return;
 
     target.classList.add("active");
     states.cards.push(target);
 
-    if (states.cards.length === 2) {
+    if(states.cards.length === 2){
       states.isDisabled = true;
       sessionManager.pauseTurn();
 
@@ -62,7 +46,7 @@ export function handleFlipCards(event) {
 
       incrementMovements();
 
-      if (value_1 === value_2) {
+      if(value_1 === value_2){
         card_1.classList.add("matched");
         card_2.classList.add("matched");
 
@@ -72,7 +56,7 @@ export function handleFlipCards(event) {
         sessionManager.resolveAttempts({ isActive: true, playerId });
         incrementScore();
         stopGame();
-      } else {
+      }else{
         states.pairTimeout = setTimeout(() => {
           card_1.classList.remove("active");
           card_2.classList.remove("active");
@@ -88,7 +72,7 @@ export function handleFlipCards(event) {
         }, states.timeout);
       }
     }
-  } catch (error) {
+  }catch(error){
     log(`Cannot found any resources: ${error.message}`);
   }
 }
@@ -96,6 +80,7 @@ export function handleFlipCards(event) {
 export function handleStartGame(event){
   event.preventDefault();
 
+  const { screen } = getHTMLRefs();
   screen.remove();
   incrementTimer();
 
@@ -106,6 +91,15 @@ export function handleStartGame(event){
 export function handleRestartGame(event){
   event.preventDefault();
   clearCPUAction();
+
+  const {
+    grid,
+    score_text,
+    moves_text,
+    timer_text,
+    pauseBtn,
+    howToPlay
+  } = getHTMLRefs();
 
   if(states.pairTimeout !== null){
     clearTimeout(states.pairTimeout);
@@ -121,7 +115,7 @@ export function handleRestartGame(event){
   grid.innerHTML = '';
 
   states.roundIndex = 0;
-  states.foundCard = 0;
+  states.foundCards = 0;
   states.elapsedTime = 0;
   states.score = 0;
   states.movements = 0;
@@ -157,6 +151,9 @@ export function handleResetGame(event){
 
 export function handlePauseGame(event){
   event.preventDefault();
+
+  const { pauseBtn } = getHTMLRefs();
+
   if(states.isDisabled) return;
 
   if(states.isPlaying){
@@ -181,6 +178,7 @@ export function handlePauseGame(event){
 export function handleOpenMenu(event){
   event.preventDefault();
 
+  const { toggleBtn } = getHTMLRefs();
   if(!states.isOpen){
     toggleBtn.classList.add('open');
     states.isOpen = true;

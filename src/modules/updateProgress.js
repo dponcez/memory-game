@@ -1,5 +1,5 @@
 import { states } from 'variables/constants.js';
-import { getHTMLRefs } from '../variables/globals.js';
+import { getHTMLRefs } from 'variables/globals.js';
 
 export function updatePairProgress(pairCount){
   const { pairsFound, progressTrack } = getHTMLRefs();

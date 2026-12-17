@@ -1,5 +1,4 @@
 import { selector, selectorAll } from "../_fns/custom_functions.js";
-import { cardIcons } from "../modules/cardIcons.js";
 
 export const getHTMLRefs = () => ({
     container: selector('.container'),

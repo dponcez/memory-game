@@ -1,21 +1,21 @@
 import { states } from 'variables/constants.js';
 import { getHTMLRefs } from 'variables/globals.js';
 import { getStageConfig } from 'helpers/applyGameConfiguration.js';
-import { updatePiarProgress } from 'modules/updateProgress.js';
+import { updatePairProgress } from 'modules/updateProgress.js';
 import { updateDifficultyAdaption } from 'helpers/applyGameConfiguration.js';
 import { lanchConfetti } from 'utils/confetti.js';
-import { showVictoryModal } from 'utils/victoryModal.js';
+import { showVictoryModal } from 'ui/victoryModal.js';
 import { startSessionRound } from '../game-session/updateGameStates.js';
 import { sessionManager } from '../game-session/sessionManager.js';
 import { initNextLevel } from './gameHUDController.js';
 
 export function stopGame(){
   const currentStage = getStageConfig(states.roundIndex);
-  states.foundCard++;
+  states.foundCards++;
 
-  updatePiarProgress(currentStage.pairCount);
+  updatePairProgress(currentStage.pairCount);
 
-  if(states.foundCard !== currentStage.pairCount) return;
+  if(states.foundCards !== currentStage.pairCount) return;
   sessionManager.pauseTurn();
   updateDifficultyAdaption(currentStage.pairCount);
   lanchConfetti();

@@ -1,18 +1,23 @@
-import { createGameSessionManager } from "./gameManager";
+import { createGameSessionManager } from "./gameManager.js";
+import { 
+  updateTurnDisplay, 
+  clearCPUAction, 
+  clearPendingCards 
+} from './updateGameStates.js';
+import { scheduleCpuTurn } from './scheduleCpuTurn.js';
 import { getHTMLRefs } from 'variables/globals.js';
-
-const { turnTimer } = getHTMLRefs();
 
 export const sessionManager = createGameSessionManager({
   onChangeTurn: ({ actualTurn }) => {
     updateTurnDisplay(actualTurn);
     clearCPUAction();
 
-    if(actualTurn === 'cpu') scheduleCPUTurn();
+    if(actualTurn === 'cpu') scheduleCpuTurn();
   },
   onTickTurn: ({ actualTurn, remainingTime }) => {
     updateTurnDisplay(actualTurn);
-
+    
+    const { turnTimer } = getHTMLRefs();
     if(turnTimer) turnTimer.textContent = remainingTime;
   },
   onEndTimeTurn: () => {
@@ -24,4 +29,5 @@ export const sessionManager = createGameSessionManager({
 const savedTurnState = sessionManager.getStates();
 updateTurnDisplay(savedTurnState.actualTurn);
 
+const { turnTimer } = getHTMLRefs();
 if(turnTimer) turnTimer.textContent = savedTurnState.remainingTime;
