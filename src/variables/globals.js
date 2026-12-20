@@ -21,5 +21,9 @@ export const getHTMLRefs = () => ({
     turnPlayer: selector('[data-turn-player]'),
     turnTimer: selector('[data-turn-timer]'),
     howToPlay: selector('[data-info]'),
-    toggleBtn: selector('[data-toggle]')
+    toggleBtn: selector('[data-toggle]'),
+    modalBtn: selector('[data-modal-btn]'),
+    modalOverlay: selector('[data-modal-overlay]'),
+    cancelModalBtn: selector('[data-cancel-btn]'),
+    confirmExitBtn: selector('[data-confirm-btn]')
   });

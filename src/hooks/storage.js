@@ -1,17 +1,41 @@
-export const MATCH_STORE_KEY = "memory_game_best_score";
+export const MATCH_STORE_KEY = {
+  progress: "memory_game: progress",
+  highScore: "memory_game: highScore"
+};
+
+const isValidPayload = (payload) => {
+  payload && 
+  typeof payload.score === 'number' &&
+  typeof payload.timer === 'number';
+}
 
 export const saveResult = (currentPayload) => {
+  if(!isValidPayload(currentPayload)) return false;
   const bestResult = getBestResult();
 
-  if (!bestResult || currentPayload.score > bestResult.score) {
-    localStorage.setItem(MATCH_STORE_KEY, JSON.stringify(currentPayload));
-    return true;
-  }
+  const isBetterScore = !bestResult || currentPayload.score > bestResult.score;
+  const isSameScore = bestResult && 
+    currentPayload.score === bestResult.score && 
+    currentPayload.elapsedTime < bestResult.elapsedTime;
 
-  return false;
+  if(!isBetterScore && !isSameScore) return false;
+
+  try{
+    localStorage.setItem(MATCH_STORE_KEY, JSON.stringify(currentPayload));
+    return true
+  }catch{
+    return false
+  }
 };
 
 export const getBestResult = () => {
-  const stored = localStorage.getItem(MATCH_STORE_KEY);
-  return stored ? JSON.parse(stored) : null;
+  try{
+    const stored = localStorage.getItem(MATCH_STORE_KEY);
+    if(!stored) return null;
+
+    const parsed = JSON.parse(stored);
+    return isValidPayload(parsed) ? parsed : null;
+  }catch{
+    return null
+  }
 };

@@ -18,9 +18,9 @@ export function createGameSessionManager({
 
   const readSavedState = () => {
     const stored = localStorage.getItem(storageKey);
-    if (!stored) return null;
+    if(!stored) return null;
 
-    try {
+    try{
       const saved = JSON.parse(stored);
       const validPlayer = (player) =>
         player &&
@@ -28,19 +28,19 @@ export function createGameSessionManager({
           (key) => Number.isInteger(player[key]) && player[key] >= 0,
         );
 
-      if (
+      if(
         saved?.version !== 1 ||
         !["human", "cpu"].includes(saved.actualTurn) ||
         !Number.isInteger(saved.remainingTime) ||
         saved.remainingTime < 1 ||
         !validPlayer(saved.stats?.human) ||
         !validPlayer(saved.stats?.cpu)
-      ) {
+      ){
         throw new Error("Saved turn data has an invalid format.");
       }
 
       return saved;
-    } catch (error) {
+    }catch(error){
       console.warn(
         "Saved turn data could not be restored; starting a new match.",
         error,
@@ -66,14 +66,14 @@ export function createGameSessionManager({
 
   let hasRestoredState = Boolean(savedState);
 
-  function clearTimer() {
-    if (intervalId !== null) {
+  function clearTimer(){
+    if(intervalId !== null){
       clearInterval(intervalId);
       intervalId = null;
     }
   }
 
-  function persist() {
+  function persist(){
     localStorage.setItem(
       storageKey,
       JSON.stringify({
@@ -88,30 +88,30 @@ export function createGameSessionManager({
     );
   }
 
-  function initTurnTimer({ resetTime = true, countTurn = true } = {}) {
+  function initTurnTimer({ resetTime = true, countTurn = true } = {}){
     clearTimer();
 
-    if (resetTime) remainingTime = turnTimeSec;
-    if (countTurn) stats[actualTurn].turns += 1;
+    if(resetTime) remainingTime = turnTimeSec;
+    if(countTurn) stats[actualTurn].turns += 1;
 
-    if (typeof onTickTurn === "function") {
+    if(typeof onTickTurn === "function"){
       onTickTurn({ actualTurn, remainingTime });
     }
     persist();
 
     intervalId = setInterval(() => {
-      if (!active) return;
+      if(!active) return;
       remainingTime -= 1;
 
       persist();
-      if (typeof onTickTurn === "function") {
+      if(typeof onTickTurn === "function"){
         onTickTurn({ actualTurn, remainingTime });
       }
 
-      if (remainingTime <= 0) {
+      if(remainingTime <= 0){
         clearTimer();
 
-        if (typeof onEndTimeTurn === "function") {
+        if(typeof onEndTimeTurn === "function"){
           onEndTimeTurn({ actualTurn });
         }
         alternateTurn("time_end");
@@ -119,72 +119,72 @@ export function createGameSessionManager({
     }, 1000);
   }
 
-  function alternateTurn(motive) {
-    if (!active) return;
+  function alternateTurn(motive){
+    if(!active) return;
     actualTurn = actualTurn === "human" ? "cpu" : "human";
 
     persist();
-    if (typeof onChangeTurn === "function") {
+    if(typeof onChangeTurn === "function"){
       onChangeTurn({ actualTurn, motive });
     }
 
     initTurnTimer();
   }
 
-  function startRound(pairCount) {
+  function startRound(pairCount){
     totalPairs = pairCount;
     resolvedPairs = 0;
     active = true;
 
-    if (hasRestoredState) {
+    if(hasRestoredState){
       hasRestoredState = false;
       initTurnTimer({ resetTime: false, countTurn: false });
-    } else {
+    }else{
       initTurnTimer({ countTurn: stats[actualTurn].turns === 0 });
     }
   }
 
-  function pauseTurn() {
+  function pauseTurn(){
     clearTimer();
     persist();
   }
 
-  function pause() {
+  function pause(){
     active = false;
     clearTimer();
     persist();
   }
 
-  function resume() {
-    if (active || totalPairs === 0) return;
+  function resume(){
+    if(active || totalPairs === 0) return;
     active = true;
 
     initTurnTimer({ resetTime: false, countTurn: false });
   }
 
-  function resolveAttempts({ isActive, playerId = actualTurn }) {
-    if (!active || playerId !== actualTurn) return;
+  function resolveAttempts({ isActive, playerId = actualTurn }){
+    if(!active || playerId !== actualTurn) return;
     stats[playerId].attempts += 1;
 
-    if (isActive) {
+    if(isActive){
       stats[playerId].matches += 1;
       resolvedPairs += 1;
       persist();
       // Un acierto conserva el turno y renueva su tiempo.
       initTurnTimer();
-    } else {
+    }else{
       stats[playerId].errors += 1;
       persist();
       alternateTurn("error_matching");
     }
   }
 
-  function stop() {
+  function stop(){
     active = false;
     clearTimer();
   }
 
-  function reset() {
+  function reset(){
     stop();
     actualTurn = "human";
     remainingTime = turnTimeSec;
@@ -194,7 +194,7 @@ export function createGameSessionManager({
     hasRestoredState = false;
     localStorage.removeItem(storageKey);
 
-    if (typeof onTickTurn === "function") {
+    if(typeof onTickTurn === "function"){
       onTickTurn({ actualTurn, remainingTime });
     }
   }

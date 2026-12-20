@@ -1,5 +1,6 @@
 import { states } from "variables/constants.js";
 import { getHTMLRefs } from "variables/globals.js";
+import { handler } from '_fns/custom_functions.js';
 import {
   incrementMovements,
   incrementScore,
@@ -13,19 +14,26 @@ import { getStageConfig } from "helpers/applyGameConfiguration.js";
 import { clearCPUAction, clearPendingCards } from "../game-session/updateGameStates.js";
 import { sessionManager } from '../game-session/sessionManager.js';
 import { startSessionRound } from "../game-session/updateGameStates.js";
+import { MATCH_STORE_KEY } from 'hooks/storage.js';
+import { resetMemoryStates } from 'ui/resetMemoryStates.js';
 
-export function handleFlipCards(event) {
+export function handleFlipCards(event){
   event.preventDefault();
 
-  const { restartGameBtn } = getHTMLRefs();
+  const { restartGameBtn, howToPlay } = getHTMLRefs();
   restartGameBtn.style.display = "block";
+
+  setTimeout(() => {
+    howToPlay.style.opacity = '0';
+    howToPlay.style.pointerEvents = 'none';
+  }, states.timeout);
 
   const target = event.currentTarget;
   const playerId = event.playerId || "human";
 
-  if (!target || !sessionManager.isActive()) return "Any card were found";
+  if(!target || !sessionManager.isActive()) return "Any card were found";
 
-  try {
+  try{
     if(
       states.isDisabled ||
       playerId !== sessionManager.getStates().actualTurn ||
@@ -80,8 +88,37 @@ export function handleFlipCards(event) {
 export function handleStartGame(event){
   event.preventDefault();
 
-  const { screen } = getHTMLRefs();
-  screen.remove();
+  const { screen, grid } = getHTMLRefs();
+
+  if(!screen || !grid) return;
+
+  screen.inert = true;
+  screen.classList.add('is--leaving');
+
+  requestAnimationFrame(() => {
+    grid.classList.add('is--visible')
+  });
+
+  let finished = false;
+
+  const finishExit = () => {
+    if(finished) return;
+    finished = true;
+
+    screen.hidden = true;
+    screen.classList.remove('is--leaving');
+  }
+
+  handler(screen, 'transitionend', (event) => {
+    if(event.target === screen && event.propertyName === 'opacity'){
+      finishExit();
+    }
+  },{ once: true });
+
+  setTimeout(() => {
+    finishExit();
+  }, 350);
+  
   incrementTimer();
 
   states.isPlaying = true;
@@ -92,15 +129,6 @@ export function handleRestartGame(event){
   event.preventDefault();
   clearCPUAction();
 
-  const {
-    grid,
-    score_text,
-    moves_text,
-    timer_text,
-    pauseBtn,
-    howToPlay
-  } = getHTMLRefs();
-
   if(states.pairTimeout !== null){
     clearTimeout(states.pairTimeout);
     states.pairTimeout = null
@@ -109,30 +137,7 @@ export function handleRestartGame(event){
   sessionManager.reset();
   incrementTimer();
 
-  states.isPlaying = true;
-  pauseBtn.textContent = 'pause';
-
-  grid.innerHTML = '';
-
-  states.roundIndex = 0;
-  states.foundCards = 0;
-  states.elapsedTime = 0;
-  states.score = 0;
-  states.movements = 0;
-  states.roundMistakes = 0;
-  states.hardRounds = 0;
-  states.easyRounds = 0;
-  states.difficultyOffset = 0;
-  states.shuffled_cards = [];
-  states.inactiveTable = false;
-
-  states.cards = [];
-  states.isDisabled = false;
-
-  score_text.textContent = '0';
-  moves_text.textContent = '0';
-  timer_text.textContent = '00:00';
-  howToPlay.style.display = 'block';
+  resetMemoryStates();
 
   buildCurrentLevel();
   startSessionRound(getStageConfig(states.roundIndex).pairCount);
@@ -155,7 +160,6 @@ export function handlePauseGame(event){
   const { pauseBtn } = getHTMLRefs();
 
   if(states.isDisabled) return;
-
   if(states.isPlaying){
     pauseBtn.textContent ='play';
     states.isPlaying = false;
@@ -182,8 +186,90 @@ export function handleOpenMenu(event){
   if(!states.isOpen){
     toggleBtn.classList.add('open');
     states.isOpen = true;
+
+    initializeState();
+    sessionManager.pause();
+
+    clearCPUAction();
+    clearPendingCards();
   }else{
     toggleBtn.classList.remove('open');
     states.isOpen = false;
+
+    incrementTimer();
+    sessionManager.resume();
   }
+}
+
+export function handleOpenExitModal(event){
+  event.preventDefault();
+
+  const { modalOverlay, cancelModalBtn } = getHTMLRefs();
+  if(!modalOverlay) return;
+
+  modalOverlay.classList.add('is-open');
+  modalOverlay.setAttribute('aria-hidden', 'false');
+  cancelModalBtn?.focus();
+
+  initializeState();
+  sessionManager.pause();
+
+  clearCPUAction();
+  clearPendingCards();
+}
+
+export function handleCloseExitModal(event){
+  event.preventDefault();
+
+  const { modalBtn, modalOverlay } = getHTMLRefs();
+  if(!modalOverlay || 
+    (event.currentTarget === modalOverlay && 
+    event.target !== modalOverlay)
+  ) return;
+
+  modalOverlay.classList.remove('is-open');
+  modalOverlay.setAttribute('aria-hidden', 'true');
+  modalBtn?.focus();
+
+  incrementTimer();
+  sessionManager.resume();
+}
+
+const removeGameResult = (item) => {
+  const removed = localStorage.removeItem(item.progress);
+  return removed;
+}
+
+function showSplashScreen(){
+  initializeState();
+
+  const { screen, grid } = getHTMLRefs();
+
+  grid.classList.remove('is--visible');
+  screen.hidden = false;
+  screen.inert = false;
+  screen.classList.add('is--leaving');
+
+  requestAnimationFrame(() => {
+    screen.classList.remove('is--leaving');
+  })
+}
+
+export function handleConfirmModal(event){
+  resetMemoryStates();
+  event.preventDefault();
+
+  const { modalOverlay, confirmExitBtn } = getHTMLRefs();
+  if(!modalOverlay) return;
+
+  modalOverlay.classList.remove('is-open');
+  modalOverlay.setAttribute('aria-hidden', 'false');
+  confirmExitBtn?.focus();
+
+  showSplashScreen();
+
+  sessionManager.reset();
+  removeGameResult(MATCH_STORE_KEY);
+
+  buildCurrentLevel();
 }

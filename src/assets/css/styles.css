@@ -21,7 +21,7 @@
   --clr-inactive: #0f172a;
   --clr-hud: #0B1220;
   --clr-stroke: #1E293B;
-  --level-gradient: linear-gradient(45deg, #EF5350, #FFA726);
+  --overlay-gradient: linear-gradient(45deg, #13497c, #0f5ae4);
   --fnt-primary: 'Ubuntu', sans-serif;
   --fnt-secondary: 'Abel', sans-serif;
 }
@@ -51,7 +51,8 @@
 
 body {
   background: var(--clr-bg);
-  color: var(--clr-text)
+  color: var(--clr-text);
+  position: relative
 }
 
 button {
@@ -63,15 +64,15 @@ button {
 
 i { margin-inline-end: calc(var(--rd) * .5) }
 
-:is(.header, .toggle, .game--board, .card, .hud--actions, .hud, .game--actions, button, .splash--screen, .stats--container, .pairs--container) {
+:is(.header, .toggle, .game--board, .card, .hud--actions, .hud, .game--actions, button, .splash--screen, .stats--container, .pairs--container, .button--container) {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-:is(.container, .toggle--container, .player--avatar, .game--container, .grid, .game--banner, .result--grid, .pair--progress) { display: grid }
+:is(.container, .toggle--container, .player--avatar, .game--container, .grid, .game--banner, .result--grid, .pair--progress, .warning--container, .info--container) { display: grid }
 
-:is(.player--container, .game--stats, .game--board, button, .victory--modal, .current--stats, .progress--track) { border-radius: calc(var(--rd) * .5) }
+:is(.player--container, .game--stats, .game--board, button, .victory--modal, .current--stats, .progress--track, .warning--container) { border-radius: calc(var(--rd) * .5) }
 
 :is(strong, .btn) { text-transform: capitalize }
 
@@ -83,7 +84,7 @@ i { margin-inline-end: calc(var(--rd) * .5) }
 
 :is(strong, span) { font-family: var(--fnt-secondary) }
 
-:is(.header, .game--board, .game--banner, .stats, button, .result--grid, .splash--screen, .pair--progress, .progress--track, .game--actions) { width: var(--sz) }
+:is(.header, .game--board, .game--banner, .stats, button, .result--grid, .splash--screen, .pair--progress, .progress--track, .game--actions, .modal--overlay, .warning--container, .btn) { width: var(--sz) }
 
 .container {
   grid-template-columns: minmax(12rem, .8fr) minmax(0, 2fr);
@@ -303,6 +304,14 @@ i { margin-inline-end: calc(var(--rd) * .5) }
         max-inline-size: 100%;
         place-items: center;
         place-content: center;
+        opacity: 0;
+        transform: translateY(0.75rem) scale(0.985);
+        transition: opacity 300ms ease 90ms, transform 300ms ease 90ms;
+
+        &.is--visible {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
 
         .card {
           width: 100%;
@@ -540,11 +549,19 @@ i { margin-inline-end: calc(var(--rd) * .5) }
     flex-direction: column;
     justify-content: space-around;
     height: var(--dvh);
-    background: linear-gradient(45deg,
-        #3498db,
-        #708DB7);
-    z-index: 1;
-    display: flex;
+    background: var(--overlay-gradient);
+    z-index: 20;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: opacity 260ms ease, transform 260ms ease;
+
+    &.is--leaving {
+      opacity: 0;
+      transform: translateY(-0.75rem) scale(0.98);
+      pointer-events: none;
+    }
+
+    &[hidden] { display: none }
 
     .heading--container {
       .title {
@@ -576,6 +593,83 @@ i { margin-inline-end: calc(var(--rd) * .5) }
       box-shadow: 0 0 0 calc(var(--rd) * .5) rgba(0, 0, 0, .85), .15vmin .15vmin calc(var(--rd) * .5) var(--clr-hud) inset, -.15vmin -.15vmin calc(var(--rd) * .25) rgba(255, 255, 255, .35) inset;
 
       &:active { transform: scale(.99); }
+    }
+  }
+}
+
+.modal--overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(0 0 0 / .6);
+}
+
+.modal--overlay.is-open { display: grid }
+
+.modal--container { width: min(var(--sz), 25rem) }
+
+.modal--btn {
+  position: fixed;
+  inset: auto var(--pd) var(--pd) auto;
+  z-index: 2;
+  width: auto;
+  padding: .75rem;
+  background: var(--clr-dark-red);
+  color: var(--clr-white);
+}
+
+.warning--container {
+  place-items: center;
+  max-width: min(25rem, 30rem);
+  min-height: 12rem;
+  height: auto;
+  position: relative;
+  padding: var(--pd);
+  border: calc(var(--rd) * .35) solid var(--clr-stroke);
+  background: var(--clr-gray-100);
+
+  .info--container {
+    place-items: center;
+
+    :is(h3, p) {
+      margin-block-end: calc(var(--rd) * .5);
+      color: var(--clr-inactive)
+    }
+
+    h3 { font-size: clamp(calc(var(--pd) * 1.15), 5vw, calc(var(--fnt-sz) * 2)) }
+
+    p {
+      font-size: clamp(calc(var(--pd) * .85), 5vw, calc(var(--fnt-sz) * 1.25));
+      &::first-letter { text-transform: capitalize }
+    }
+  }
+
+  .button--container {
+    min-width: 15rem;
+    margin-block-start: var(--pd);
+
+    .btn {
+      flex: 1;
+      width: auto;
+      padding: calc(var(--pd) * .5);
+      margin-inline: var(--rd);
+      font-size: clamp(calc(var(--pd) * .5), 5vw, calc(var(--fnt-sz) * 1.125));
+      font-weight: 700;
+    }
+
+    .confirm--btn {
+      background: var(--overlay-gradient);
+      color: var(--clr-bg);
+      box-shadow: 0 0 0 calc(var(--rd) * .2) var(--clr-bg)
+    }
+    
+    .cancel--btn {
+      background: var(--clr-bg);
+      color: var(--clr-hud);
+      box-shadow: 0 0 0 calc(var(--rd) * .2) var(--clr-gray-500)
     }
   }
 }
