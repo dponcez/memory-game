@@ -1,6 +1,6 @@
 import { states } from "variables/constants.js";
 import { getHTMLRefs } from "variables/globals.js";
-import { handler } from '_fns/custom_functions.js';
+import { handler, log } from '_fns/custom_functions.js';
 import {
   incrementMovements,
   incrementScore,
@@ -16,6 +16,7 @@ import { sessionManager } from '../game-session/sessionManager.js';
 import { startSessionRound } from "../game-session/updateGameStates.js";
 import { MATCH_STORE_KEY } from 'hooks/storage.js';
 import { resetMemoryStates } from 'ui/resetMemoryStates.js';
+import { scheduleCpuTurn } from '../game-session/scheduleCpuTurn.js';
 
 export function handleFlipCards(event){
   event.preventDefault();
@@ -64,6 +65,10 @@ export function handleFlipCards(event){
         sessionManager.resolveAttempts({ isActive: true, playerId });
         incrementScore();
         stopGame();
+
+        if(playerId === 'cpu' && sessionManager.isCpuTurn()){
+          scheduleCpuTurn();
+        }
       }else{
         states.pairTimeout = setTimeout(() => {
           card_1.classList.remove("active");

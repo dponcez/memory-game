@@ -4,6 +4,16 @@ export const template = () => {
   const { container } = getHTMLRefs();
 
   container.innerHTML = `
+    <header class="header">
+      <h1 class="heading">memory<span>game</span></h1>
+      <div class="toggle--container">
+        <button class="toggle" data-toggle>
+          <span class="bar start"></span>
+          <span class="bar half"></span>
+          <span class="bar end"></span>
+        </button>
+      </div>
+    </header>
     <div class="player--container">
       <div class="player--avatar">
         <img src="./src/assets/images/avatar.png" alt="" class="avatar">
@@ -18,16 +28,6 @@ export const template = () => {
       <p class="info">turn time: <strong data-turn-timer>10</strong>s</p>
       <button class="btn pause" data-pause>pause</button>
     </div>
-    <header class="header">
-      <h1 class="heading">memory<span>game</span></h1>
-      <div class="toggle--container">
-        <button class="toggle" data-toggle>
-          <span class="bar start"></span>
-          <span class="bar half"></span>
-          <span class="bar end"></span>
-        </button>
-      </div>
-    </header>
     <main class="game--container">
       <div class="hud--actions">
         <div class="hud">
