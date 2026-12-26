@@ -70,9 +70,9 @@ i { margin-inline-end: calc(var(--rd) * .5) }
   justify-content: center;
 }
 
-:is(.container, .toggle--container, .player--avatar, .game--container, .grid, .game--banner, .result--grid, .pair--progress, .warning--container, .info--container) { display: grid }
+:is(.container, .toggle--container, .player, .game--container, .grid, .game--banner, .result--grid, .pair--progress, .warning--container, .info--container, .turn, .player--container, .player--actions) { display: grid }
 
-:is(.player--container, .game--stats, .game--board, button, .victory--modal, .current--stats, .progress--track, .warning--container) { border-radius: calc(var(--rd) * .5) }
+:is(.player, .player--actions, .game--stats, .game--board, button, .victory--modal, .current--stats, .progress--track, .warning--container) { border-radius: calc(var(--rd) * .5) }
 
 :is(strong, .btn) { text-transform: capitalize }
 
@@ -84,7 +84,9 @@ i { margin-inline-end: calc(var(--rd) * .5) }
 
 :is(strong, span) { font-family: var(--fnt-secondary) }
 
-:is(.header, .game--board, .game--banner, .stats, button, .result--grid, .splash--screen, .pair--progress, .progress--track, .game--actions, .modal--overlay, .warning--container, .btn) { width: var(--sz) }
+:is(.header, .game--board, .game--banner, .stats, button, .result--grid, .splash--screen, .pair--progress, .progress--track, .game--actions, .modal--overlay, .warning--container, .btn, .player--info, .turn) { width: var(--sz) }
+
+:is(.player--container, .player--actions) { grid-column: 1 }
 
 .container {
   grid-template-columns: minmax(12rem, .8fr) minmax(0, 2fr);
@@ -97,44 +99,80 @@ i { margin-inline-end: calc(var(--rd) * .5) }
   :is(.game--container, .player--container) { grid-row: 2 }
 
   .player--container {
-    grid-column: 1;
-    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
     align-self: start;
-    padding: var(--rd);
-    margin-block-start: calc(var(--pd) * .25);
-    background: alpha(from var(--clr-gray-100) / 75%);
+    min-width: 0;
+    height: auto;
 
-    :has(strong) { color: var(--clr-stroke) }
+    .player--actions {
+      min-width: 0;
+      align-self: start;
+      row-gap: var(--rd);
+      margin-block-start: calc(var(--pd) * .25);
+      padding: calc(var(--rd) * .7);
+      background: alpha(from var(--clr-gray-100) / 75%);
 
-    .player--avatar {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-      place-items: center;
+      :has(strong) { color: var(--clr-white) }
 
-      img {
-        grid-column: 1;
-        width: min(100%, 8rem);
-        height: auto;
+      .player {
+        grid-template-columns: minmax(2.75rem, 4.5rem) minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        place-items: center;
+        gap: calc(var(--rd) * .5);
+        background: var(--clr-stroke);
+        padding: var(--rd) calc(var(--rd) * .7);
+        height: 7rem;
         min-width: 0;
-        object-fit: cover;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        border: calc(var(--rd) * .25) solid var(--clr-gray-500);
-      }
 
-      .player--info {
-        width: var(--sz);
-        min-width: 0;
-        padding-inline-start: clamp(.5rem, 2vw, 1rem);
-
-        .player--name {
-          font-size: clamp(1rem, 2vw, 1.5rem);
-          overflow-wrap: anywhere;
+        img {
+          grid-column: 1;
+          grid-row: 1 / span 2;
+          width: min(var(--sz), 4.5rem);
+          height: auto;
+          min-width: 0;
+          object-fit: cover;
+          aspect-ratio: 1;
+          border-radius: 50%;
+          border: calc(var(--rd) * .25) solid var(--clr-gray-500);
         }
 
-        .player--level {
+        .player--score {
+          grid-column: 2;
+          grid-row: 1;
+          justify-self: end;
           margin: 0;
-          font-size: .75rem;
-          text-transform: capitalize;
+          color: var(--clr-gray-100)
+        }
+
+        .player--info {
+          grid-column: 2;
+          grid-row: 2;
+          min-width: 0;
+          margin: 0;
+
+          .turn {
+            place-items: center;
+            place-content: center;
+            background: var(--clr-bg);
+            color: var(--clr-hud);
+            padding-block: calc(var(--rd) * .75);
+            max-width: 7rem;
+            border-radius: calc(var(--rd) * 2);
+            line-height: 1.75ch
+          }
+
+          .player--name {
+            font-size: clamp(.75rem, 2vw, 1.5rem);
+            overflow-wrap: anywhere;
+          }
+
+          :is(.player--level, .cpu--level){
+            margin: 0;
+            font-size: .75rem;
+            text-transform: capitalize;
+            color: var(--clr-gray-200)
+          }
         }
       }
     }
@@ -147,7 +185,10 @@ i { margin-inline-end: calc(var(--rd) * .5) }
       &::first-letter { text-transform: capitalize }
     }
 
+    #turn-time { grid-row: 1 }
+
     .pause {
+      grid-row: 3;
       height: 2rem;
       background: var(--clr-gray-500);
       padding: calc(var(--rd) * .35);
@@ -231,6 +272,7 @@ i { margin-inline-end: calc(var(--rd) * .5) }
       .hud {
         justify-content: space-around;
         width: inherit;
+        column-gap: calc(var(--rd) * .5);
         padding-block: calc(var(--pd) * .25);
 
         :is(.game--stats) {
@@ -554,6 +596,7 @@ i { margin-inline-end: calc(var(--rd) * .5) }
     opacity: 1;
     transform: translateY(0) scale(1);
     transition: opacity 260ms ease, transform 260ms ease;
+    display: none;
 
     &.is--leaving {
       opacity: 0;
@@ -692,38 +735,60 @@ i { margin-inline-end: calc(var(--rd) * .5) }
     }
 
     .player--container {
-      grid-column: 1;
-      grid-row: 2;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) 1fr;
       align-items: center;
       column-gap: .75rem;
-      padding: clamp(.5rem, 2vw, 1rem);
-      margin: 0;
+      row-gap: .35rem;
+      height: auto;
 
-      .player--avatar {
-        grid-template-columns: auto minmax(0, 1fr);
-        justify-items: start;
-        gap: .75rem;
+      .player--actions {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: .75rem;
+        padding: .5rem;
 
-        img { width: clamp(3rem, 12vw, 5rem); }
+        .player {
+          grid-template-columns: minmax(2rem, 2.25rem) minmax(0, 1fr);
+          grid-template-rows: auto minmax(0, 1fr);
+          gap: .1rem .5rem;
+          height: 4.75rem;
+          padding: .4rem;
 
-        .player--info {
-          padding-inline-start: 0;
+          img { width: min(var(--sz), 2.25rem) }
 
-          .player--name { font-size: clamp(1rem, 4vw, 1.4rem) }
+          .player--score { font-size: .7rem }
+
+          .player--info {
+            .turn {
+              width: min(var(--sz), 6rem);
+              margin: 0;
+              padding-block: .15rem;
+              font-size: .6rem;
+              line-height: 1.2;
+            }
+
+            :is(.player--level, .cpu--level) { font-size: .65rem }
+          }
         }
       }
 
-      >.info {
-        grid-column: 1;
+      > .info:not(#turn-time) {
+        grid-column: 1 / -1;
+        grid-row: 2;
         margin-block: .35rem 0;
       }
 
+      #turn-time {
+        grid-column: 1;
+        grid-row: 3;
+        margin: 0;
+      }
+
       .pause {
+        grid-row: 2;
         grid-column: 2;
-        grid-row: 1 / span 2;
-        width: 4rem
+        width: auto
       }
     }
 
@@ -737,6 +802,16 @@ i { margin-inline-end: calc(var(--rd) * .5) }
       .game--actions { width: min(100%, 30rem); }
 
       .game--board { width: min(100%, 30rem); }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    .player--container {
+      .player--actions {
+        padding: calc(var(--rd) * .7) 0
+      }
     }
   }
 }
@@ -774,6 +849,32 @@ i { margin-inline-end: calc(var(--rd) * .5) }
           font-size: .75rem;
         }
       }
+    }
+  }
+}
+
+@media (max-width: 375px) {
+  .container {
+    .player--container {
+      .player--actions {
+        .player {
+          .player--score { font-size: .6rem }
+        }
+      }
+      .pause { 
+        width: 8rem;
+        margin-left: auto;
+      }
+    }
+  }
+}
+
+@media (max-width: 320px) {
+  .container {
+    .player--container {
+      .player--actions { column-gap: calc(var(--rd) * .35) }
+      .info { font-size: .7rem }
+      .pause { width: 7rem }
     }
   }
 }
