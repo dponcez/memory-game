@@ -1,11 +1,11 @@
 import { createGameSessionManager } from "./gameManager.js";
 import { 
-  updateTurnDisplay, 
   clearCPUAction, 
   clearPendingCards 
 } from './updateGameStates.js';
 import { scheduleCpuTurn } from './scheduleCpuTurn.js';
 import { getHTMLRefs } from 'variables/globals.js';
+import { updateTurnDisplay } from 'ui/updateTurnDisplay.js';
 
 export const sessionManager = createGameSessionManager({
   onChangeTurn: ({ actualTurn }) => {

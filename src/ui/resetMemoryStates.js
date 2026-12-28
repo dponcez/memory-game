@@ -37,4 +37,9 @@ export function resetMemoryStates(){
 
   howToPlay.style.opacity = '1';
   howToPlay.style.pointerEvents = 'none';
+
+  states.playerProgress = {
+    human: { level: 1, points: 0, matches: 0 },
+    cpu: { level: 1, points: 0, matches: 0 }
+  }
 }

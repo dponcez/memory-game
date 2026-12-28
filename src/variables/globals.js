@@ -16,14 +16,16 @@ export const getHTMLRefs = () => ({
     pairsFound: selector('[data-pairs]'),
     progressTrack: selector('[data-progress-track]'),
     pauseBtn: selector('[data-pause]'),
-    playerName: selector('[data-player-name]'),
-    playerLevel: selector('[data-player-level]'),
-    turnPlayer: selector('[data-turn-player]'),
+    playerName: selectorAll('[data-player-name]'),
+    playerLevel: selectorAll('[data-player-level]'),
+    playerTurn: selectorAll('[data-player-turn]'),
     turnTimer: selector('[data-turn-timer]'),
     howToPlay: selector('[data-info]'),
     toggleBtn: selector('[data-toggle]'),
     modalBtn: selector('[data-modal-btn]'),
     modalOverlay: selector('[data-modal-overlay]'),
     cancelModalBtn: selector('[data-cancel-btn]'),
-    confirmExitBtn: selector('[data-confirm-btn]')
+    confirmExitBtn: selector('[data-confirm-btn]'),
+    playerInfo: selectorAll('[data-player-info]'),
+    playerScore: selectorAll('[data-player-score')
   });

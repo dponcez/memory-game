@@ -1,16 +1,7 @@
-import { getHTMLRefs } from "variables/globals.js";
 import { states } from 'variables/constants.js';
 import { sessionManager } from "./sessionManager.js";
 import { scheduleCpuTurn } from "./scheduleCpuTurn.js";
-
-export function updateTurnDisplay(actualTurn){
-  const { actualPlayer } = getHTMLRefs();
-
-  if(!actualPlayer) return;
-  turnPlayer.textContent = actualTurn === 'human' ?
-    "Your turn" :
-    "Computer's turn";
-}
+import { updateTurnDisplay } from 'ui/updateTurnDisplay.js';
 
 export function clearCPUAction(){
   if(states.cpuTimeout !== null){

@@ -17,6 +17,7 @@ import { startSessionRound } from "../game-session/updateGameStates.js";
 import { MATCH_STORE_KEY } from 'hooks/storage.js';
 import { resetMemoryStates } from 'ui/resetMemoryStates.js';
 import { scheduleCpuTurn } from '../game-session/scheduleCpuTurn.js';
+import { rememberCardsForCpu } from "../game-session/rememberCardsForCpu.js";
 
 export function handleFlipCards(event){
   event.preventDefault();
@@ -44,6 +45,7 @@ export function handleFlipCards(event){
 
     target.classList.add("active");
     states.cards.push(target);
+    rememberCardsForCpu(target);
 
     if(states.cards.length === 2){
       states.isDisabled = true;
@@ -59,8 +61,15 @@ export function handleFlipCards(event){
         card_1.classList.add("matched");
         card_2.classList.add("matched");
 
+        states.cpuMemory = states.cpuMemory.filter(
+          entry => entry.index !== card_1.dataset.index && 
+          entry.index !== card_2.dataset.index
+        );
+
         states.isDisabled = false;
         states.cards = [];
+
+        states.playerProgress[playerId].matches += 1;
 
         sessionManager.resolveAttempts({ isActive: true, playerId });
         incrementScore();
@@ -94,7 +103,6 @@ export function handleStartGame(event){
   event.preventDefault();
 
   const { screen, grid } = getHTMLRefs();
-
   if(!screen || !grid) return;
 
   screen.inert = true;
@@ -150,6 +158,8 @@ export function handleRestartGame(event){
 
 export function handleResetGame(event){
   event.preventDefault();
+
+  const { victoryModal } = getHTMLRefs();
 
   if(victoryModal && typeof victoryModal.close === 'function'){
     victoryModal.close();

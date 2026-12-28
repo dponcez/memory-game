@@ -44,20 +44,22 @@
       <div class="player--actions">
         <div class="avatar--player player">
           <img src="./src/assets/images/avatar.png" alt="" class="avatar">
-          <p class="player--score info">0pts</p>
-          <div class="player--info">
+          <p class="player--score info" data-player-score="human">0pts</p>
+          <div class="player--info" data-player-info="user">
             <!-- Turn indicator and countdown for the human-versus-CPU exchange. -->
-            <p class="info turn" data-player-turn>computer's turn</p>
-            <strong class="player--name" data-player-name>john doe</strong>
-            <p class="player--level info" data-player-level>level 0 - novice</p>
+            <p class="info turn" data-player-turn="human">your turn</p>
+            <strong class="player--name" data-player-name="human">john doe</strong>
+            <p class="player--level info" data-player-level="human">level 0 - easy</p>
           </div>
         </div>
         <div class="cpu--player player">
           <img src="./src/assets/images/cpu.png" alt="cpu">
-          <p class="player--score info">0pts</p>
-          <div class="player--info">
-            <strong class="player--name" data-cpu>cpu</strong>
-            <p class="cpu--level info" data-cpu-level>level 0 - novice</p>
+          <p class="player--score info" data-player-score="cpu">0pts</p>
+          <div class="player--info" data-player-info="computer">
+            <!-- Turn indicator and countdown for the human-versus-CPU exchange. -->
+            <p class="info turn hidden" data-player-turn="cpu" hidden>computer's turn</p>
+            <strong class="player--name" data-player-name="cpu">cpu</strong>
+            <p class="cpu--level info" data-player-level="cpu">level 0 - easy</p>
           </div>
         </div>
       </div>

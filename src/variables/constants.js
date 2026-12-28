@@ -20,5 +20,11 @@ export const states = {
   MAX_ROUNDS: 16,
   isPlaying: false,
   isOpen: false,
-  url: 'src/json/index.json'
+  cpuMemory: [],
+  matchGeneration: 0,
+  url: 'src/json/index.json',
+  playerProgress: {
+    human: { level: 1, points: 0, matches: 0 },
+    cpu: { level: 1, points: 0, matches: 0 }
+  }
 }

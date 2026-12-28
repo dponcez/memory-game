@@ -159,7 +159,13 @@ i { margin-inline-end: calc(var(--rd) * .5) }
             padding-block: calc(var(--rd) * .75);
             max-width: 7rem;
             border-radius: calc(var(--rd) * 2);
-            line-height: 1.75ch
+            line-height: 1.75ch;
+            transition: opacity 300ms ease-in;
+
+            &.hidden {
+              opacity: 0;
+              transition: opacity 300ms ease-out
+            }
           }
 
           .player--name {
@@ -596,7 +602,7 @@ i { margin-inline-end: calc(var(--rd) * .5) }
     opacity: 1;
     transform: translateY(0) scale(1);
     transition: opacity 260ms ease, transform 260ms ease;
-    display: none;
+    /* display: none; */
 
     &.is--leaving {
       opacity: 0;

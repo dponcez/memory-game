@@ -8,6 +8,7 @@ import { showVictoryModal } from 'ui/victoryModal.js';
 import { startSessionRound } from '../game-session/updateGameStates.js';
 import { sessionManager } from '../game-session/sessionManager.js';
 import { initNextLevel } from './gameHUDController.js';
+import { updateTurnDisplay } from 'ui/updateTurnDisplay.js';
 
 export function stopGame(){
   const currentStage = getStageConfig(states.roundIndex);
@@ -16,6 +17,24 @@ export function stopGame(){
   updatePairProgress(currentStage.pairCount);
 
   if(states.foundCards !== currentStage.pairCount) return;
+
+  const humanMatches = states.playerProgress.human.matches;
+  const cpuMatches = states.playerProgress.cpu.matches;
+  
+  const winner = 
+    humanMatches > cpuMatches ? 'human' :
+    cpuMatches > humanMatches ?  'cpu' : null;
+
+  if(winner){
+    states.playerProgress[winner].level += 1;
+    states.playerProgress[winner].points += 1;
+  }
+
+  states.playerProgress.human.matches = 0;
+  states.playerProgress.cpu.matches = 0;
+
+  updateTurnDisplay(sessionManager.getStates().actualTurn);
+
   sessionManager.pauseTurn();
   updateDifficultyAdaption(currentStage.pairCount);
   lanchConfetti();
