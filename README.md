@@ -48,6 +48,10 @@ Several improvements were made to make the app more robust and maintainable:
 ## ▶️ How to test locally
 
 - Open `index.html` in a browser and play.
+- Run the automated unit tests:
+  ```bash
+  npm test
+  ```
 - Run the icons assertion script:
   ```bash
   node scripts/assert-icons.mjs
@@ -60,7 +64,7 @@ Several improvements were made to make the app more robust and maintainable:
 ## 💡 Final notes
 
 - Centralizing `icons` in `states` improves maintainability and reduces the chance of bugs from duplicated calls.
-- If you want, I can add tests using JSDOM or a small test runner to verify `states` and other modules initialize correctly in CI.
+- Unit tests currently cover the pure card-pair rules without requiring a browser DOM.
 
 ---
 

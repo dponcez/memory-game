@@ -2,7 +2,7 @@ import { states } from 'variables/constants.js';
 import { getHTMLRefs } from '../variables/globals.js';
 import { getGridDemensions } from './getGridDimensions.js';
 import { selectorAll, handler } from '_fns/custom_functions.js';
-import { handleFlipCards } from 'handlers/events.js';
+import { handleFlipCards } from 'handlers/cardEvents.js';
 import { debounce } from 'utils/debounce.js';
 import { clearCPUAction } from '../game-session/updateGameStates.js';
 

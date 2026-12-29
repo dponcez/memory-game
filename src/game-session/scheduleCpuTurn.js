@@ -1,7 +1,7 @@
 import { states } from 'variables/constants.js';
 import { getHTMLRefs } from 'variables/globals.js';
 import { sessionManager } from "./sessionManager.js";
-import { handleFlipCards } from "handlers/events.js";
+import { handleFlipCards } from "handlers/cardEvents.js";
 import { clearCPUAction } from './updateGameStates.js';
 import { pickCpuCards } from './pickCpuCards.js';
 import { getCpuProfileByStage } from './cpuProfileStage.js';

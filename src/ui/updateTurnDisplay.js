@@ -8,8 +8,7 @@ export function updateTurnDisplay(actualTurn){
     playerTurn, 
     playerLevel, 
     playerName, 
-    playerScore, 
-    playerInfo 
+    playerScore
   } = getHTMLRefs();
 
   const isCpu = actualTurn === 'cpu';
@@ -43,7 +42,18 @@ export function updateTurnDisplay(actualTurn){
 
   playerTurn.forEach(turn => {
     const isCurrentTurn = turn.dataset.playerTurn === actualTurn;
-    // turn.hidden = !isCurrentTurn
+    
+    if(isCurrentTurn && turn.classList.contains('hidden')){
+      turn.classList.remove('hidden')
+    }else{
+      turn.classList.add('hidden')
+    }
+
+    if(!isCurrentTurn && turn.classList.contains('hidden')){
+      turn.classList.add('hidden')
+    }else{
+      turn.classList.remove('hidden')
+    }
   });
 
   if(grid){

@@ -1,16 +1,18 @@
 import { getHTMLRefs } from 'variables/globals.js';
 import { handler } from '_fns/custom_functions.js';
 import { debounce } from 'utils/debounce.js';
-import { 
-  handleCloseExitModal, 
-  handleOpenExitModal, 
-  handleOpenMenu, 
-  handlePauseGame, 
-  handleResetGame, 
-  handleRestartGame, 
-  handleStartGame, 
-  handleConfirmModal 
-} from './events.js';
+import {
+  handleCloseExitModal,
+  handleOpenExitModal,
+  handleOpenMenu,
+  handlePauseGame
+} from './sessionControlEvents.js';
+import {
+  handleResetGame,
+  handleRestartGame,
+  handleStartGame,
+  handleConfirmModal
+} from './gameLifecycleEvents.js';
 
 export function setupEvents(){
   const { 
@@ -23,6 +25,8 @@ export function setupEvents(){
     confirmExitBtn,
     cancelModalBtn
   } = getHTMLRefs();
+
+  if(toggleBtn) toggleBtn.inert = true;
   
   handler(startGameBtn, 'click', handleStartGame);
   handler(restartGameBtn, 'click', handleRestartGame);
