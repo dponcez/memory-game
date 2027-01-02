@@ -643,7 +643,6 @@ i { margin-inline-end: calc(var(--rd) * .5) }
     opacity: 1;
     transform: translateY(0) scale(1);
     transition: opacity 260ms ease, transform 260ms ease;
-    display: none;
 
     &.is--leaving {
       opacity: 0;
