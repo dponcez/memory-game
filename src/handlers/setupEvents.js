@@ -4,7 +4,6 @@ import { debounce } from 'utils/debounce.js';
 import {
   handleCloseExitModal,
   handleOpenExitModal,
-  handleOpenMenu,
   handlePauseGame
 } from './sessionControlEvents.js';
 import {
@@ -13,6 +12,7 @@ import {
   handleStartGame,
   handleConfirmModal
 } from './gameLifecycleEvents.js';
+import { loadDarkMode } from './darkModeEvents.js';
 
 export function setupEvents(){
   const { 
@@ -20,19 +20,17 @@ export function setupEvents(){
     restartGameBtn, 
     resetGameBtn, 
     pauseBtn, 
-    toggleBtn,
+    darkModeBtn,
     modalBtn,
     confirmExitBtn,
     cancelModalBtn
   } = getHTMLRefs();
-
-  if(toggleBtn) toggleBtn.inert = true;
   
   handler(startGameBtn, 'click', handleStartGame);
   handler(restartGameBtn, 'click', handleRestartGame);
   handler(resetGameBtn, 'click', handleResetGame);
   handler(pauseBtn, 'click', debounce(handlePauseGame, 300, true));
-  handler(toggleBtn, 'click', debounce(handleOpenMenu, 300, true));
+  handler(darkModeBtn, 'click', debounce(loadDarkMode, 300, true));
   handler(modalBtn, 'click', handleOpenExitModal);
   handler(confirmExitBtn, 'click', handleConfirmModal);
   handler(cancelModalBtn, 'click', handleCloseExitModal);

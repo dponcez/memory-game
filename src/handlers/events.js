@@ -8,6 +8,6 @@ export {
 export {
   handleCloseExitModal,
   handleOpenExitModal,
-  handleOpenMenu,
+  handleDarkMode,
   handlePauseGame
 } from './sessionControlEvents.js';

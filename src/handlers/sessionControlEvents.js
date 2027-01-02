@@ -7,6 +7,9 @@ import {
 import { clearCPUAction, clearPendingCards } from "../game-session/updateGameStates.js";
 import { sessionManager } from '../game-session/sessionManager.js';
 import { scheduleCpuTurn } from '../game-session/scheduleCpuTurn.js';
+import { loadDarkMode } from './darkModeEvents.js';
+
+loadDarkMode();
 
 export function handlePauseGame(event){
   event.preventDefault();
@@ -30,28 +33,6 @@ export function handlePauseGame(event){
     sessionManager.resume();
 
     if(sessionManager.isCpuTurn()) scheduleCpuTurn();
-  }
-}
-
-export function handleOpenMenu(event){
-  event.preventDefault();
-
-  const { toggleBtn } = getHTMLRefs();
-  if(!states.isOpen){
-    toggleBtn.classList.add('open');
-    states.isOpen = true;
-
-    initializeState();
-    sessionManager.pause();
-
-    clearCPUAction();
-    clearPendingCards();
-  }else{
-    toggleBtn.classList.remove('open');
-    states.isOpen = false;
-
-    incrementTimer();
-    sessionManager.resume();
   }
 }
 

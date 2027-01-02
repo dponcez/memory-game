@@ -33,10 +33,8 @@
     <header class="header">
       <h1 class="heading">memory<span>game</span></h1>
       <div class="toggle--container">
-        <button class="toggle" data-toggle="toggle">
-          <span class="bar start"></span>
-          <span class="bar half"></span>
-          <span class="bar end"></span>
+        <button class="toggle" data-dark-mode>
+          
         </button>
       </div>
     </header>
@@ -65,27 +63,27 @@
       </div>
       <p class="info">find you focus. Match every pair</p>
       <p class="info" id="turn-time">turn time: <strong data-turn-timer>10</strong>s</p>
-      <button class="btn pause" data-pause>pause</button>
+      <button class="btn pause btn-bg-clr" data-pause>pause</button>
     </div>
     <main class="game--container">
       <div class="hud--actions">
         <div class="hud">
-          <div class="game--stats score--container">
+          <div class="game--stats score--container" data-game-stats>
             <p class="info" id="score-txt">score</p>
             <strong class="score" data-score>0</strong>
           </div>
-          <div class="game--stats moves--container">
+          <div class="game--stats moves--container" data-game-stats>
             <p class="info" id="moves-txt">movements</p>
             <strong class="moves" data-moves>0</strong>
           </div>
-          <div class="game--stats timer--container">
+          <div class="game--stats timer--container" data-game-stats>
             <p class="info" id="timer-txt">timer</p>
             <strong class="timer" data-timer>00:00</strong>
           </div>
         </div>
         <div class="pair--progress">
           <div class="pairs--container">
-            <p class="pairs--found">pair found</p>
+            <p class="pairs--found pairs">pair found</p>
             <p class="pairs" data-pairs>0 / 6 . 0%</p>
           </div>
           <div class="progress--track" data-progress-track></div>
@@ -98,10 +96,10 @@
         <p class="info" data-info>tap two cards to find a matching pairs.</p>
       </div>
       <div class="game--actions">
-        <button class="btn settings--btn"><i class="fa-solid fa-gear"></i><span>settings</span></button>
-        <button class="btn restart--game__btn" data-restart-game><i class="fa-solid fa-rotate-left"></i>restart
+        <button class="btn settings--btn btn-bg-clr"><i class="fa-solid fa-gear"></i><span>settings</span></button>
+        <button class="btn restart--game__btn btn-bg-clr" data-restart-game><i class="fa-solid fa-rotate-left"></i>restart
           game</button>
-        <button class="btn stats--btn"><i class="fa-solid fa-chart-simple"></i><span>stats</span></button>
+        <button class="btn stats--btn btn-bg-clr"><i class="fa-solid fa-chart-simple"></i><span>stats</span></button>
       </div>
     </main>
     <dialog class="victory--modal" data-victory-modal>

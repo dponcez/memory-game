@@ -52,7 +52,12 @@
 body {
   background: var(--clr-bg);
   color: var(--clr-text);
-  position: relative
+  position: relative;
+
+  &.dark {
+    background: var(--clr-text);
+    color: var(--clr-bg)
+  }
 }
 
 button {
@@ -70,7 +75,7 @@ i { margin-inline-end: calc(var(--rd) * .5) }
   justify-content: center;
 }
 
-:is(.container, .toggle--container, .player, .game--container, .grid, .game--banner, .result--grid, .pair--progress, .warning--container, .info--container, .turn, .player--container, .player--actions) { display: grid }
+:is(.container, .toggle__container, .player, .game--container, .grid, .game--banner, .result--grid, .pair--progress, .warning--container, .info--container, .turn, .player--container, .player--actions) { display: grid }
 
 :is(.player, .player--actions, .game--stats, .game--board, button, .victory--modal, .current--stats, .progress--track, .warning--container) { border-radius: calc(var(--rd) * .5) }
 
@@ -109,9 +114,11 @@ i { margin-inline-end: calc(var(--rd) * .5) }
       min-width: 0;
       align-self: start;
       row-gap: var(--rd);
-      margin-block-start: calc(var(--pd) * .25);
+      margin-block: calc(var(--pd) * .25);
       padding: calc(var(--rd) * .7);
-      background: alpha(from var(--clr-gray-100) / 75%);
+      background: var(--clr-gray-200);
+
+      &.active { background: var(--clr-bg) }
 
       :has(strong) { color: var(--clr-white) }
 
@@ -124,6 +131,8 @@ i { margin-inline-end: calc(var(--rd) * .5) }
         padding: var(--rd) calc(var(--rd) * .7);
         height: 7rem;
         min-width: 0;
+
+        &.active { background: var(--clr-text) }
 
         img {
           grid-column: 1;
@@ -189,6 +198,8 @@ i { margin-inline-end: calc(var(--rd) * .5) }
       color: var(--clr-gray-500);
       font-size: .8rem;
 
+      &.active { color: var(--clr-bg) }
+
       &::first-letter { text-transform: capitalize }
     }
 
@@ -200,7 +211,12 @@ i { margin-inline-end: calc(var(--rd) * .5) }
       background: var(--clr-gray-500);
       padding: calc(var(--rd) * .35);
       color: var(--clr-white);
-      box-shadow: 0 0 0 .1vmin var(--clr-stroke) inset
+      box-shadow: 0 0 0 .1vmin var(--clr-stroke) inset;
+
+      &.active {
+        background: var(--clr-bg);
+        color: var(--clr-text)
+      }
     }
   }
 
@@ -227,38 +243,38 @@ i { margin-inline-end: calc(var(--rd) * .5) }
     }
 
     .toggle--container {
-      width: 1.75rem;
+      width: 3rem;
       height: 1.5rem;
 
       .toggle {
-        justify-content: space-evenly;
-        flex-direction: column;
+        justify-content: flex-start;
         width: inherit;
         height: inherit;
         transition: transform 350ms cubic-bezier(0.91, 0.11, 0.27, 1.08);
+        background: var(--clr-stroke);
+        border-radius: calc(var(--rd) * 2);
+        position: relative;
 
-        .bar {
-          width: .95rem;
-          height: .25rem;
-          background: var(--clr-gray-500);
-          border-radius: calc(var(--rd) * 2);
-
-          :is(&.start, &.end) { transition: transform 350ms cubic-bezier(0.075, 0.82, 0.165, 1) }
-
-          &.half { width: inherit }
-
-          &.start {
-            align-self: flex-start;
-            transform-origin: left;
-          }
-
-          &.end {
-            align-self: flex-end;
-            transform-origin: right;
-          }
+        &::before {
+          content: '';
+          position: absolute;
+          width: calc(var(--rd) * 2.75);
+          height: calc(var(--rd) * 2.75);
+          background: white;
+          border-radius: var(--sz);
+          inset: .105rem auto auto .15rem;
+          transition: inset 800ms cubic-bezier(0.215, 0.610, 0.355, 1)
         }
 
-        &.open { transform: rotate(135deg) }
+        &.active {
+          background: var(--clr-gray-100);
+        }
+
+        &.active::before {
+          inset: .105rem .15rem auto auto;
+          transition: inset 800ms cubic-bezier(0.215, 0.610, 0.355, 1);
+          background: var(--clr-stroke)
+        }
       }
     }
   }
@@ -286,8 +302,13 @@ i { margin-inline-end: calc(var(--rd) * .5) }
           width: var(--sz);
           max-width: 8rem;
           padding: calc(var(--rd) * .5) calc(var(--pd) * .35);
-          background: alpha(from var(--clr-gray-100) / 75%);
-          color: var(--clr-gray-500)
+          background: var(--clr-gray-100);
+          color: var(--clr-gray-500);
+
+          &.active {
+            background: var(--clr-bg);
+            color: var(--clr-text)
+          }
         }
 
         .info {
@@ -308,9 +329,11 @@ i { margin-inline-end: calc(var(--rd) * .5) }
           justify-content: space-between;
           margin-block: calc(var(--rd) * .25);
 
-          :is(p) {
+          :is(.pairs) {
             font-family: var(--fnt-secondary);
-            color: var(--clr-gray-500)
+            color: var(--clr-gray-500);
+
+            &.active { color: var(--clr-bg) }
           }
 
           .pairs--found {
@@ -344,6 +367,11 @@ i { margin-inline-end: calc(var(--rd) * .5) }
       background: var(--clr-gray-200);
       padding: clamp(.5rem, 2vw, var(--pd));
       border: calc(var(--rd) * .35) solid var(--clr-gray-500);
+
+      &.active {
+        border: calc(var(--rd) * .35) solid var(--clr-stroke);
+        box-shadow: 0 0 0 calc(var(--rd) * .2) var(--clr-bg)
+      }
 
       .grid {
         width: 100%;
@@ -454,6 +482,8 @@ i { margin-inline-end: calc(var(--rd) * .5) }
         font-weight: 500;
         border: 0;
         box-shadow: 0 .5vmin 0 rgba(0, 0, 0, .7), 0 .6vmin 0 rgba(0, 0, 0, .5), 0 0 0 .25vmin rgba(0, 0, 0, .5) inset;
+
+        &:active { scale: .98 .97 }
       }
 
       .restart--game__btn {
@@ -463,8 +493,12 @@ i { margin-inline-end: calc(var(--rd) * .5) }
         color: var(--clr-white);
 
         &:active {
-          scale: .98;
           box-shadow: 0 .45vmin 0 rgba(0, 0, 0, .5), 0 .5vmin 0 rgba(0, 0, 0, .35), 0 0 0 .25vmin rgba(0, 0, 0, .45) inset;
+        }
+
+        &.active {
+          background: var(--clr-stroke);
+          box-shadow: 0 .5vmin 0 rgb(33 54 89 / 50%), 0 .6vmin 0 rgb(44 61 89 / 30%), 0 0 0 .25vmin rgb(76 81 117 / 50%) inset
         }
       }
 
@@ -472,6 +506,12 @@ i { margin-inline-end: calc(var(--rd) * .5) }
         max-width: 8rem;
         background: var(--clr-gray-500);
         color: var(--clr-bg);
+
+        &.active {
+          background: var(--clr-bg);
+          color: var(--clr-text);
+          box-shadow: 0 .5vmin 0 rgba(255, 255, 255, .5), 0 .6vmin 0 rgba(255, 255, 255, .3), 0 0 0 .25vmin rgba(100, 100, 100, .5) inset;
+        }
       }
     }
   }
@@ -603,7 +643,7 @@ i { margin-inline-end: calc(var(--rd) * .5) }
     opacity: 1;
     transform: translateY(0) scale(1);
     transition: opacity 260ms ease, transform 260ms ease;
-    /* display: none; */
+    display: none;
 
     &.is--leaving {
       opacity: 0;
@@ -669,6 +709,11 @@ i { margin-inline-end: calc(var(--rd) * .5) }
   padding: .75rem;
   background: var(--clr-dark-red);
   color: var(--clr-white);
+
+  & i {
+    --r: 3px;
+    translate: calc((var(--sz) - 2 * var(--rd)) / 6)
+  }
 }
 
 .warning--container {
@@ -817,7 +862,7 @@ i { margin-inline-end: calc(var(--rd) * .5) }
   .container {
     .player--container {
       .player--actions {
-        padding: calc(var(--rd) * .7) 0
+        padding: calc(var(--rd) * .7)
       }
     }
   }
@@ -885,9 +930,6 @@ i { margin-inline-end: calc(var(--rd) * .5) }
     }
   }
 }
-
-.open .bar.start { transform: translate(.9rem, .45rem) rotate(270deg) }
-.open .bar.end { transform: translate(-.9rem, -.45rem) rotate(270deg) }
 
 @keyframes bannerEnter {
   from {
